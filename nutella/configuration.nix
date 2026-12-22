@@ -222,6 +222,9 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # 1Password-CLI (op). Anmeldung per SSH: op account add, dann eval "$(op signin)".
+  programs._1password.enable = true;
+
 
   
   # List packages installed in system profile. To search, run:
