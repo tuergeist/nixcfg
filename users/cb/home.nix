@@ -20,6 +20,8 @@
     pkgs.heroku
     # pdf tools
     pkgs.mupdf
+    # encrypted vaults
+    pkgs.cryptomator
 
     pkgs.jetbrains.idea
     pkgs.jetbrains.webstorm
