@@ -31,6 +31,8 @@
     pkgs.nix-direnv
     pkgs.poppler-utils
     pkgs.poetry
+    # Hilfsskripte (z. B. heykurt .claude/skills/board/*.py), nur Standardbibliothek
+    pkgs.python3
 
     # testing
     pkgs.python312Packages.selenium
@@ -90,6 +92,10 @@
       theme = "agnoster";
     };
     #dotDir = ".config/zsh";
+    shellAliases = {
+      # Claude Code immer mit "Bypass Permissions" starten
+      claude = "claude --dangerously-skip-permissions";
+    };
   };
 
 
