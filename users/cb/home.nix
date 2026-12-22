@@ -37,6 +37,20 @@
     pkgs.selenium-server-standalone
   ];
 
+  # herdr-Server (Version per mise, ~/.config/mise/config.toml; ~/.local/bin/herdr ist ein Symlink darauf).
+  # SSH-Agent ist der gcr-Schluesselbund; id_ed25519_gv nach jedem Neustart einmal entsperren:
+  #   SSH_AUTH_SOCK=/run/user/1000/gcr/ssh ssh-add ~/.ssh/id_ed25519_gv
+  systemd.user.services.herdr-server = {
+    Unit.Description = "herdr headless server";
+    Service = {
+      ExecStart = "%h/.local/bin/herdr server";
+      Environment = [ "SSH_AUTH_SOCK=%t/gcr/ssh" ];
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage
   # when a new Home Manager release introduces backwards
