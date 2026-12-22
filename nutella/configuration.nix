@@ -244,6 +244,7 @@
     llm-agents.spec-kit
     llm-agents.td
     llm-agents.ralph-tui
+    mise
     tmux
     vim
     mc
