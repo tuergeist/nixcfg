@@ -161,6 +161,10 @@
   services.avahi.nssmdns4 = true;
   # for a WiFi printer
   services.avahi.openFirewall = true;
+  # nutella.local im LAN bekannt geben, nur ueber Kabel (nicht WLAN/Docker)
+  services.avahi.publish.enable = true;
+  services.avahi.publish.addresses = true;
+  services.avahi.allowInterfaces = [ "eno1" ];
 
   # steam https://github.com/NixOS/nixpkgs/issues/47932#issuecomment-447508411
   hardware.graphics ={
